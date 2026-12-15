@@ -29,6 +29,10 @@ The pure C11 decision core is in `src/core/`, with headers in `include/relayq/`.
 
 See `docs/NATIVE_QNX_INTEGRATION.md` for how each QNX mechanism is used, with source references.
 
+## Codelab
+
+**[Permission Has a Boundary](docs/codelab/README.md)** is a hands-on tutorial. You build a small QNX 8.0 resource manager that grants expiring, connection-bound authority: a custom OCB, kernel-reported client identity, one-shot timer-pulse expiry, a synchronous deadline check and revocation on close. You then run it under QEMU and compare it with RelayQ's gate.
+
 ## Quick start (no QNX needed)
 
 ```sh

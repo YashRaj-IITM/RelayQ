@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-labelledby="t d">
+  <title id="t">leasegate architecture</title>
+  <desc id="d">Client processes open /dev/codelab/leasegate. Each open creates an OCB with a connection id. devctl messages and the expiry timer pulse both arrive at one dispatch loop. The handler takes identity from the OCB and from ConnectClientInfo, asks the pure policy, and replies. Closing the last descriptor of an OCB calls close_ocb, which revokes a lease held by that connection.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+    .h { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12.5px; }
+    .m { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .proc { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .core { fill: #ecfdf5; stroke: #047857; stroke-width: 1.4; }
+    .timer { fill: #fffbeb; stroke: #b45309; stroke-width: 1.4; }
+    .ln { stroke: #334155; stroke-width: 1.4; fill: none; }
+    .lt { stroke: #b45309; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <rect x="0" y="0" width="920" height="470" fill="#ffffff"/>
+
+  <!-- clients -->
+  <rect class="box" x="20" y="40" width="200" height="90" rx="8"/>
+  <text class="h" x="36" y="66">Client A (uid 0)</text>
+  <text class="m" x="36" y="90">fd = open(LG_PATH)</text>
+  <text class="m" x="36" y="110">devctl(fd, DCMD_LG_*)</text>
+  <rect class="box" x="20" y="160" width="200" height="90" rx="8"/>
+  <text class="h" x="36" y="186">Client B (any uid)</text>
+  <text class="m" x="36" y="210">fd2 = open(LG_PATH)</text>
+  <text class="s" x="36" y="230">same or other process</text>
+
+  <!-- server process -->
+  <rect class="proc" x="270" y="20" width="630" height="430" rx="12"/>
+  <text class="h" x="290" y="46">lg_server — one process, one thread, one dispatch loop</text>
+
+  <rect class="box" x="290" y="66" width="170" height="64" rx="8"/>
+  <text class="h" x="304" y="90">OCB #1</text>
+  <text class="m" x="304" y="112">conn_id = 1</text>
+  <rect class="box" x="290" y="176" width="170" height="64" rx="8"/>
+  <text class="h" x="304" y="200">OCB #2</text>
+  <text class="m" x="304" y="222">conn_id = 2</text>
+
+  <rect class="box" x="520" y="66" width="360" height="174" rx="8"/>
+  <text class="h" x="536" y="90">lg_devctl()  (io_devctl handler)</text>
+  <text class="s" x="536" y="114">1. framing: exact size, direction, write access</text>
+  <text class="s" x="536" y="136">2. who = { ocb-&gt;conn_id,</text>
+  <text class="s" x="556" y="156">ConnectClientInfo(scoid).cred.euid }</text>
+  <text class="s" x="536" y="178">3. ask the policy with now = CLOCK_MONOTONIC</text>
+  <text class="s" x="536" y="200">4. reply: result code (semantic outcome)</text>
+  <text class="s" x="552" y="222">or errno (framing failure)</text>
+
+  <rect class="core" x="520" y="276" width="360" height="74" rx="8"/>
+  <text class="h" x="536" y="300">lg_policy.c (pure C11, host-testable)</text>
+  <text class="m" x="536" y="322">lg_grant  lg_authorize  lg_release</text>
+  <text class="m" x="536" y="340">lg_expire_due  lg_drop_connection</text>
+
+  <rect class="timer" x="296" y="270" width="200" height="90" rx="8"/>
+  <text class="h" x="310" y="294">one-shot timer</text>
+  <text class="m" x="310" y="316">CLOCK_MONOTONIC</text>
+  <text class="m" x="310" y="334">TIMER_ABSTIME</text>
+  <text class="m" x="310" y="352">it_value = deadline</text>
+
+  <rect class="box" x="520" y="376" width="360" height="56" rx="8"/>
+  <text class="h" x="536" y="400">lg_close_ocb()</text>
+  <text class="s" x="536" y="420">last close of an OCB: revoke its lease</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M220,85 L288,95" marker-end="url(#a)"/>
+  <path class="ln" d="M220,205 L288,208" marker-end="url(#a)"/>
+  <path class="ln" d="M460,98 L518,120" marker-end="url(#a)"/>
+  <path class="ln" d="M460,208 L518,190" marker-end="url(#a)"/>
+  <path class="ln" d="M700,240 L700,274" marker-end="url(#a)"/>
+  <path class="lt" d="M496,313 L518,313" marker-end="url(#r)"/>
+  <text class="s" x="500" y="254" style="fill:#b45309">pulse at the</text>
+  <text class="s" x="500" y="268" style="fill:#b45309">deadline</text>
+  <path class="ln" d="M290,236 C276,270 276,404 300,404 L518,404" marker-end="url(#a)"/>
+  <text class="s" x="300" y="396">close / exit</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Lease lifecycle in leasegate</title>
+  <desc id="d">Two states: no lease and held. ACQUIRE by an allowed uid with a term in range moves from no lease to held. Four ways lead back: RELEASE by the holder, expiry by the timer pulse, expiry found inline by a request, and revocation when the holder's OCB is closed. While held, a COMMAND from the holder before the deadline is applied; every other command is suppressed.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+    .h { font-size: 17px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .m { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+    .st { fill: #ffffff; stroke: #334155; stroke-width: 1.6; }
+    .held { fill: #ecfdf5; stroke: #047857; stroke-width: 1.6; }
+    .ln { stroke: #334155; stroke-width: 1.4; fill: none; }
+    .ok { stroke: #047857; stroke-width: 1.4; fill: none; }
+    .lbl { paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+    .no { stroke: #b91c1c; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+
+  <rect class="st" x="60" y="150" width="200" height="90" rx="45"/>
+  <text class="h" x="110" y="190">NO LEASE</text>
+  <text class="m" x="96" y="214">held = false</text>
+
+  <rect class="held" x="560" y="150" width="240" height="90" rx="45"/>
+  <text class="h" x="645" y="184">HELD</text>
+  <text class="m" x="590" y="206">holder = {conn, uid}</text>
+  <text class="m" x="590" y="224">deadline_ns</text>
+
+  <!-- acquire -->
+  <path class="ok" d="M220,155 C320,70 480,70 590,155" marker-end="url(#g)"/>
+  <text class="s" x="300" y="64">ACQUIRE  (uid allowed, term in range, not BUSY)</text>
+  <text class="m" x="330" y="84">lg_grant() + arm one-shot timer</text>
+
+  <!-- four exits -->
+  <path class="ln" d="M570,222 L262,222" marker-end="url(#a)"/>
+  <path class="ln" d="M600,240 C520,300 330,300 240,236" marker-end="url(#a)"/>
+  <path class="ln" d="M650,240 C560,350 300,350 200,240" marker-end="url(#a)"/>
+  <path class="ln" d="M720,240 C640,395 220,395 140,240" marker-end="url(#a)"/>
+  <text class="s" x="330" y="214">RELEASE by the holder</text>
+  <text class="s lbl" x="330" y="291">pulse: deadline reached, no request needed</text>
+  <text class="s lbl" x="330" y="330">inline: a request finds now &gt;= deadline</text>
+  <text class="s lbl" x="290" y="372">close_ocb: holder's connection closed (or process died)</text>
+
+  <!-- command self-loops -->
+  <path class="ok" d="M760,152 C860,90 880,160 800,190" marker-end="url(#g)"/>
+  <text class="s" x="700" y="92">COMMAND from holder,</text>
+  <text class="s" x="700" y="108">now &lt; deadline: APPLIED</text>
+  <path class="no" d="M100,154 C40,80 200,70 190,150" marker-end="url(#r)"/>
+  <text class="s" x="14" y="44" style="fill:#b91c1c">any COMMAND:</text>
+  <text class="s" x="14" y="60" style="fill:#b91c1c">SUPPRESSED (NO_LEASE)</text>
+</svg>

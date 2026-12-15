@@ -1,0 +1,6 @@
+# leasegate codelab: mkqnximage snippet (copy to <vm-dir>/local/snippets/).
+# Replace the LG_OUT placeholder (between at-signs below) with the absolute
+# path of the directory that holds your qcc-built binaries; see the codelab
+# README, section 11, for a sed command that does this.
+[perms=555] bin/lg_server=@LG_OUT@/lg_server
+[perms=555] bin/lg_client=@LG_OUT@/lg_client

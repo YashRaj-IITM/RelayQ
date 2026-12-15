@@ -1,0 +1,14 @@
+# leasegate codelab: mkqnximage snippet (copy to <vm-dir>/local/snippets/).
+# Runs once at the end of boot: starts the server, runs the self-checking
+# client, prints a short timeline, then stops the server it started.
+echo "LG_BEGIN"
+id
+/system/bin/lg_server --debug-stall &
+LG_PID=$!
+waitfor /dev/codelab/leasegate 5
+/system/bin/lg_client selftest --with-stall
+echo "LG_SELFTEST_RC=$?"
+/system/bin/lg_client hold 300 600
+/system/bin/lg_client status
+kill $LG_PID
+echo "LG_DONE"

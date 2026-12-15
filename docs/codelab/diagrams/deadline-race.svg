@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Why the deadline is checked when the request is handled</title>
+  <desc id="d">Timeline. At 0 ms a 300 ms lease is granted. Just after 0 ms another client stalls the single dispatch loop for 800 ms. At about 50 ms the holder sends a command while the lease is still valid; it waits in the server's receive queue. At 300 ms the deadline passes and the timer pulse is queued behind it. At about 800 ms the loop resumes and receives either the command or the pulse first. With the synchronous check the command is refused either way. Without it, the command is applied if it is received before the pulse.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+    .h { font-size: 15px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .m { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+    .axis { stroke: #334155; stroke-width: 1.6; }
+    .tick { stroke: #334155; stroke-width: 1.2; }
+    .ok { fill: #ecfdf5; stroke: #047857; stroke-width: 1.4; }
+    .bad { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.4; }
+    .stall { fill: #fffbeb; stroke: #b45309; stroke-width: 1.2; }
+    .lease { fill: #dcfce7; stroke: #047857; stroke-width: 1.2; }
+  </style>
+  <rect x="0" y="0" width="920" height="430" fill="#ffffff"/>
+  <text class="h" x="30" y="32">Sent while valid, handled after the deadline (Exercise 4, check T8)</text>
+
+  <!-- scale: x = 60 + t_ms * 0.9 -->
+  <line class="axis" x1="60" y1="200" x2="880" y2="200" marker-end="url(#a)"/>
+  <text class="s" x="800" y="244">time (ms)</text>
+  <line class="tick" x1="60" y1="194" x2="60" y2="206"/><text class="m" x="56" y="222">0</text>
+  <line class="tick" x1="110" y1="194" x2="110" y2="206"/><text class="m" x="98" y="222">~50</text>
+  <line class="tick" x1="330" y1="188" x2="330" y2="212"/><text class="m" x="318" y="222">300</text>
+  <line class="tick" x1="789" y1="194" x2="789" y2="206"/><text class="m" x="772" y="222">~800</text>
+
+  <rect class="lease" x="60" y="70" width="270" height="26" rx="4"/>
+  <text class="s" x="70" y="88">lease valid (granted at 0 ms, term 300 ms)</text>
+  <rect class="stall" x="64" y="110" width="725" height="26" rx="4"/>
+  <text class="s" x="74" y="128">dispatch loop blocked by DCMD_LG_STALL (800 ms, debug only)</text>
+
+  <line class="tick" x1="110" y1="150" x2="110" y2="196"/>
+  <text class="s" x="116" y="166">COMMAND sent (valid now)</text>
+  <text class="s" x="116" y="182">... waits in the receive queue</text>
+  <line class="tick" x1="330" y1="150" x2="330" y2="196" stroke-dasharray="4 3"/>
+  <text class="s" x="338" y="166">deadline: timer fires,</text>
+  <text class="s" x="338" y="182">pulse waits in the queue too</text>
+
+  <text class="h" x="60" y="262">When the loop resumes, which is received first is up to the kernel's queueing:</text>
+
+  <rect class="ok" x="60" y="278" width="390" height="130" rx="8"/>
+  <text class="h" x="76" y="302">With the synchronous check (default build)</text>
+  <text class="s" x="76" y="326">command first: now &gt;= deadline</text>
+  <text class="m" x="96" y="344">-&gt; EXPIRED, counter unchanged</text>
+  <text class="s" x="76" y="368">pulse first: lease retired</text>
+  <text class="m" x="96" y="386">-&gt; NO_LEASE, counter unchanged</text>
+
+  <rect class="bad" x="470" y="278" width="410" height="130" rx="8"/>
+  <text class="h" x="486" y="302">Pulse only (-DLG_EXPERIMENT_PULSE_ONLY)</text>
+  <text class="s" x="486" y="326">command first: lease still marked held</text>
+  <text class="m" x="506" y="344">-&gt; APPLIED after the deadline (the bug)</text>
+  <text class="s" x="486" y="368">pulse first: lease retired</text>
+  <text class="m" x="506" y="386">-&gt; NO_LEASE (correct only by luck)</text>
+</svg>
