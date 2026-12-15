@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayQ · Overview</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <script>
+    (function() {
+      try {
+        var p = new URLSearchParams(window.location.search).get('theme');
+        var saved = localStorage.getItem('relayq_theme') || 'light';
+        var mode = (p === 'light' || p === 'dark') ? p : saved;
+        var eff = mode === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode;
+        document.documentElement.setAttribute('data-theme', eff);
+        document.documentElement.style.colorScheme = eff;
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="flight-header">
+    <div class="header-left">
+      <button id="brandBtn" class="brand-mark" type="button">
+        <svg class="brand-symbol" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
+          <path d="M22 12 H10 V52 H22" fill="none" stroke="var(--text-primary)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="18" y="24" width="24" height="16" rx="1" fill="var(--cobalt-mark)"/>
+          <rect x="46" y="10" width="8" height="44" rx="1" fill="var(--vermilion-mark)"/>
+        </svg>
+        <span>RelayQ</span>
+      </button>
+      <nav class="main-nav" aria-label="Primary views">
+        <button class="nav-tab active" data-view="overview" aria-current="page" type="button">Overview</button>
+        <button class="nav-tab" data-view="recorder" type="button">Flight Recorder</button>
+        <button class="nav-tab" data-view="verification" type="button">Verification</button>
+        <button class="nav-tab" data-view="architecture" type="button">How it works</button>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <select id="sampleSelect" class="control-select" aria-label="Select dataset">
+        <option value="jury">Synthetic Demo v3 · Illustrative</option>
+      </select>
+      <span id="modePill" class="mode-tag">Synthetic</span>
+      <button id="verdictBadge" class="verdict-status" type="button" title="Open Verification">Checking</button>
+      <select id="themeSelect" class="control-select" aria-label="Appearance mode">
+        <option value="light">Appearance: Light</option>
+        <option value="dark">Appearance: Dark</option>
+        <option value="system">Appearance: System</option>
+      </select>
+      <button id="glossaryBtn" class="btn-ghost" type="button" aria-expanded="false">Glossary</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: OVERVIEW -->
+  <section id="view-overview" class="app-view active">
+    <div class="overview-wrap">
+      <div class="overview-hero-grid">
+        <div class="hero-left">
+          <p id="overviewEyebrow" class="eyebrow">Evidence explorer</p>
+          <h1 class="hero-title">When permission expires, commands stop.</h1>
+          <p class="hero-lead">
+            RelayQ investigates how an admission process and a virtual gate refuse stale events, enforce expiring authority leases, and recover cleanly after process restarts.
+          </p>
+          <div class="hero-actions">
+            <button id="ctaExplore" class="btn-primary" type="button">Open the Flight Recorder</button>
+            <button id="ctaHow" class="btn-secondary" type="button">How it works</button>
+          </div>
+          <p class="provenance-line">
+            <span id="ovViewingText">Viewing: —</span>
+            <button id="ovWhatMeans" class="btn-link" type="button">What does this mean?</button>
+          </p>
+        </div>
+        <div class="hero-right">
+          <div class="strip-head">
+            <span class="strip-title">Authority &amp; recovery preview</span>
+            <span class="strip-sub">Click a callout to inspect</span>
+          </div>
+          <svg id="overviewStripSvg" class="overview-strip-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="overviewCallouts" class="overview-callouts"></div>
+        </div>
+      </div>
+
+      <div id="overviewScenarios" class="scenario-cards"></div>
+
+      <div class="overview-band">
+        <div class="ov-col">
+          <h2>Why QNX</h2>
+          <p id="whyQnxText">
+            Separate processes communicate via QNX <code>MsgSend</code>/<code>MsgReply</code> and <code>devctl</code>, with kernel-derived sender identity (<code>ConnectClientInfo</code>), a 100 ms periodic admission pulse, a one-shot gate deadline timer, and A/B checkpoint files in RAM-backed <code>/dev/shmem</code>.
+          </p>
+        </div>
+        <div class="ov-col">
+          <h2>What this run shows &amp; doesn't show</h2>
+          <p id="whatRunShows"></p>
+          <p class="scope-note">Not a live QNX controller; no physical equipment; persistence covers process restarts within the running guest only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: FLIGHT RECORDER -->
+  <section id="view-recorder" class="app-view">
+    <section class="headline-bar">
+      <div class="headline-main">
+        <h2 id="scenarioHeadline" class="scenario-headline">Loading execution record…</h2>
+        <p id="scenarioSub" class="scenario-sub">Loading recorded evidence…</p>
+      </div>
+      <div class="scenario-controls">
+        <div id="scenarioPills" class="scenario-pills" role="tablist" aria-label="Scenario chapters"></div>
+        <div class="wt-nav">
+          <button id="wtPrev" class="btn-ghost" type="button">‹ Previous</button>
+          <button id="wtNext" class="btn-ghost" type="button">Next ›</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="recorder-grid">
+      <section class="timeline-stage">
+        <div class="stage-toolbar">
+          <div class="shape-legend" aria-label="Event marker shapes">
+            <span class="leg-item"><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="var(--mark-event)"/></svg> Event</span>
+            <span class="leg-item"><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="var(--mark-event)"/></svg> Transition</span>
+            <span class="leg-item"><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="var(--surface)" stroke="var(--mark-event)" stroke-width="1.8"/></svg> Journal only</span>
+            <span class="leg-item"><svg width="10" height="10"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="var(--text-secondary)"/></svg> Check</span>
+            <span class="leg-item"><span class="leg-swatch sw-auth"></span> Authority lease</span>
+            <span class="leg-item"><span class="leg-swatch sw-rej"></span> Expired / rejected</span>
+            <span class="leg-item"><span class="leg-swatch sw-rec"></span> Restart / recovered</span>
+          </div>
+          <div class="axis-note" id="axisNote">Sequence #1…#N (not proportional to elapsed time)</div>
+        </div>
+
+        <div class="timeline-body">
+          <div class="lane-rail" id="laneRail">
+            <div class="rail-row rail-axis">Sequence</div>
+            <button class="rail-row rail-btn" data-lane="rq_synth" type="button" title="Focus Synthetic Source">Synthetic source</button>
+            <button class="rail-row rail-btn" data-lane="rq_admit" type="button" title="Focus Admission">Admission</button>
+            <button class="rail-row rail-btn rail-ribbon" data-lane="authority" type="button" title="Focus Authority lease">Authority lease</button>
+            <button class="rail-row rail-btn" data-lane="rq_gate" type="button" title="Focus Virtual gate">Virtual gate</button>
+            <button class="rail-row rail-btn" data-lane="rq_ctl" type="button" title="Focus Assertions">Assertions (<span id="assertionsCount">0</span>)</button>
+          </div>
+          <div id="svgContainer" class="svg-container">
+            <svg id="flightSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+      </section>
+
+      <aside class="context-panel">
+        <div class="panel-header">
+          <span id="panelTitle" class="panel-title">Run summary</span>
+          <button id="clearSelectionBtn" class="btn-ghost btn-compact" type="button" hidden>Clear selection</button>
+        </div>
+        <div id="contextBody" class="context-body" role="region" aria-label="Inspector" tabindex="0"></div>
+      </aside>
+    </main>
+
+    <section id="journalDrawer" class="journal-drawer">
+      <div class="drawer-bar">
+        <button id="toggleJournalBtn" class="drawer-toggle" type="button" aria-expanded="true" aria-controls="journalTableWrap">
+          <span id="drawerChevron">▾</span>
+          <span>Journal</span>
+          <span id="journalCount" class="count-inline">(0)</span>
+        </button>
+        <div class="drawer-filters" role="radiogroup" aria-label="Filter by record origin">
+          <button class="filter-btn active" data-origin="ALL" type="button">All</button>
+          <button class="filter-btn" data-origin="live" type="button" title="Printed to console during the recorded run (not live execution)">Console-mirrored</button>
+          <button class="filter-btn" data-origin="dump_only" type="button" title="Saved in journal file; not printed to console">Journal only</button>
+          <button class="filter-btn" data-origin="recovered" type="button" title="Re-announced once from gate WAL after restart">Recovered transition</button>
+        </div>
+      </div>
+      <div id="journalTableWrap" class="journal-table-wrap">
+        <table class="journal-table">
+          <thead>
+            <tr>
+              <th class="col-seq">Seq</th>
+              <th class="col-id">ID</th>
+              <th class="col-time">Monotonic time</th>
+              <th class="col-proc">Process</th>
+              <th class="col-type">Type</th>
+              <th class="col-orig">Origin</th>
+              <th class="col-sum">Summary</th>
+            </tr>
+          </thead>
+          <tbody id="journalBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- VIEW 3: VERIFICATION -->
+  <section id="view-verification" class="app-view">
+    <div id="verificationPageBody" class="verif-layout"></div>
+  </section>
+
+  <!-- VIEW 4: HOW IT WORKS -->
+  <section id="view-architecture" class="app-view">
+    <div class="page-wrap">
+      <h1 class="page-title">How RelayQ works</h1>
+      <p class="page-lead">Separate QNX target processes, host-side verification, and this static browser explorer.</p>
+      <div class="arch-svg-wrap">
+        <svg id="archSvg" viewBox="0 0 960 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RelayQ QNX target, host, and browser architecture"></svg>
+      </div>
+      <div class="arch-notes">
+        <div class="ov-col">
+          <h2>Two distinct timers</h2>
+          <p>The admission process (<code>rq_admit</code>) wakes every 100 ms on a periodic timer pulse to check freshness and request renewal when due. Separately, the gate (<code>rq_gate</code>) arms a one-shot timer to the lease deadline; if no renewal arrives, its pulse expires the lease.</p>
+        </div>
+        <div class="ov-col">
+          <h2>RAM-backed persistence</h2>
+          <p>Watermarks are written to an A/B checkpoint file in RAM-backed <code>/dev/shmem</code> before acknowledgement. Gate commits are written to a 64-byte CRC WAL in <code>/dev/shmem</code>. Persistence covers process restarts within the running guest, not full guest reboots.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSSARY DRAWER -->
+  <aside id="glossaryDrawer" class="glossary-drawer" role="dialog" aria-label="RelayQ glossary" hidden>
+    <div class="glossary-head">
+      <strong>Glossary</strong>
+      <button id="closeGlossaryBtn" class="btn-ghost btn-compact" type="button">Close</button>
+    </div>
+    <input id="glossarySearch" class="glossary-search" type="search" placeholder="Filter terms…" aria-label="Filter glossary terms" />
+    <dl id="glossaryList" class="glossary-list"></dl>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

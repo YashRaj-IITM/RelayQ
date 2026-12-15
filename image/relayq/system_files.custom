@@ -1,0 +1,7 @@
+# RelayQ image: rq_gate, rq_admit, rq_synth, rq_ctl and the Phase 3A smoke regression.
+# @RQ_CDIR@ is replaced by tools/mkimage.sh with the isolated container build dir.
+[perms=555] bin/rq_gate=@RQ_CDIR@/target/rq_gate
+[perms=555] bin/rq_ctl=@RQ_CDIR@/target/rq_ctl
+[perms=555] bin/rq_smoke=@RQ_CDIR@/target/rq_smoke
+[perms=555] bin/rq_admit=@RQ_CDIR@/target/rq_admit
+[perms=555] bin/rq_synth=@RQ_CDIR@/target/rq_synth

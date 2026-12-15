@@ -1,0 +1,3250 @@
+{
+ "format": "relayq.frontend.v1",
+ "provenance": {
+  "synthetic": true,
+  "evidence": "SYNTHETIC DEMONSTRATION FIXTURE. Modelled on the host from the RelayQ source; NOT executed on QNX and NOT TARGET evidence.",
+  "note": "SYNTHETIC v3: original synthetic data (no recorded QNX records copied). Core decisions (leases, gate decide/commit, WAL CRC, WAL recovery, admission, A/B checkpoint) computed by the unmodified RelayQ core compiled on the host; process sequencing modelled from src/{gate,admit,synth}. See design/jury/RELAYQ_SYNTHETIC_V3_VALIDATION.md.",
+  "verdict_basis": "ACTUAL output of the unmodified tools/rq_verify.py (profile 'app_rules', the verifier's registered fixture profile) on the synthetic capture. It verifies internal consistency of synthetic data only; it is not evidence of QNX execution. No on-target assertions (CHECK records) are included or authored.",
+  "capture_file": "synthetic-v3.capture (SYNTHETIC; byte-exactly reconstructible from this file, procedure in the validation report)",
+  "capture_sha256": "f97878e27e6c9c32fd3ad6b867fcc3938b6d01455e434741b78f2009b15ffa48",
+  "verifier_sha256": "266756346f8ebac23bb6f8af31cdef4956c28ec5d55a881206128a085e04de3a",
+  "exporter": "tools/rq_export.py relayq.frontend.v1 (unmodified); provenance block replaced afterwards to state synthetic origin; records and verdict unchanged",
+  "scope": "Abstract S0/S1 software state machine with scripted synthetic events; not a protection device; process-restart persistence only; synthetic timings are illustrative, not measurements.",
+  "sanitized": "100% synthetic. 64-bit fields are decimal strings."
+ },
+ "run": {
+  "id": "synthetic-v3-demo",
+  "scenario": "app_rules",
+  "expect": [],
+  "begin": {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "scenario": "app_rules",
+   "expect": [],
+   "abl": [],
+   "jdir": "/dev/shmem",
+   "synthetic": "SYNTHETIC demonstration capture modelled on the host; not QNX execution"
+  },
+  "end": {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "complete": true,
+   "files": {
+    "rq_admit.jsonl": 40,
+    "rq_gate.jsonl": 36,
+    "rq_synth.jsonl": 35
+   },
+   "dump_lines": 111
+  }
+ },
+ "verdict": {
+  "result": "PASS",
+  "exit_code": 0,
+  "checks": {
+   "V_MIRROR_DUMP_ONLY": {
+    "result": "PASS",
+    "detail": "dump_only=1 expected=1 live=110 dump_records=111 ids=rq_gate:2:8"
+   },
+   "V_EVENT_BASIS": {
+    "result": "PASS",
+    "detail": "checked=11 violations=0"
+   },
+   "V_WATERMARK_MONOTONIC": {
+    "result": "PASS",
+    "detail": "admitted=11 restores=1 violations=0"
+   },
+   "V_REQUAL_BEFORE_COMMAND": {
+    "result": "PASS",
+    "detail": "commands=5 after_restart=4 after_rearm=0 violations=0"
+   },
+   "V_RETRY_RESOLVED": {
+    "result": "PASS",
+    "detail": "unknown_outcomes=2 unresolved=0"
+   }
+  },
+  "fail": [],
+  "incomplete": [],
+  "notes": [
+   "live mirror 110/111 (subset rule enforced)"
+  ]
+ },
+ "u64_string_fields": [
+  "basis_age_us",
+  "ckpt_gen",
+  "conn",
+  "discarded_bytes",
+  "lease",
+  "lease_id",
+  "records",
+  "t",
+  "tid",
+  "transitions",
+  "wal_seq"
+ ],
+ "unparsed_dump_lines": [],
+ "records": [
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5000032968",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 1,
+   "id": "rq_gate:1:1",
+   "type": "PROC_START",
+   "abl": [],
+   "d": {
+    "role": "gate",
+    "epoch": 1,
+    "test_hooks": true,
+    "allow_uids": "0",
+    "model": "abstract S0/S1 state machine; not a protection device"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 1,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5000369541",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 2,
+   "id": "rq_gate:1:2",
+   "type": "RECOVERY",
+   "abl": [],
+   "d": {
+    "status": "RECOVER_COLD",
+    "records": "0",
+    "discarded_bytes": "0",
+    "max_wal_epoch": 0,
+    "why": "",
+    "state": "S0",
+    "transitions": "0",
+    "locked": false,
+    "scope": "process-restart; /dev/shmem not durable across guest reboot"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 2,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5000900755",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 3,
+   "id": "rq_gate:1:3",
+   "type": "READY",
+   "abl": [],
+   "d": {
+    "path": "/dev/relayq/gate",
+    "attached": true,
+    "expiry_timer": true,
+    "locked": false,
+    "state": "S0",
+    "epoch": 1
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 3,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5050957484",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 1,
+   "id": "rq_admit:1:1",
+   "type": "PROC_START",
+   "abl": [],
+   "d": {
+    "role": "admit",
+    "epoch": 1,
+    "src": 7,
+    "k": 3,
+    "lease_ms": 1500,
+    "test_hooks": false,
+    "model": "abstract synthetic events; not a protection device"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 1,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5051274453",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 2,
+   "id": "rq_admit:1:2",
+   "type": "ADMIT_RECOVERY",
+   "abl": [],
+   "d": {
+    "status": "RECOVER_COLD",
+    "ckpt_gen": "0",
+    "wm_valid": false,
+    "wm_epoch": 0,
+    "wm_st": 0,
+    "wm_sq": 0,
+    "locked": false,
+    "armed": false,
+    "scope": "process-restart; /dev/shmem not durable across guest reboot"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 2,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5051503846",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 4,
+   "id": "rq_gate:1:4",
+   "type": "LEASE_GRANTED",
+   "abl": [],
+   "d": {
+    "lease": "4294967297",
+    "conn": "2",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 4,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5051545008",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 3,
+   "id": "rq_admit:1:3",
+   "type": "AUTHORITY_ACQUIRED",
+   "abl": [],
+   "d": {
+    "lease": "4294967297",
+    "term_ms": 1500,
+    "gate_epoch": 1,
+    "gate_state": "S0"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 3,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5051567594",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 4,
+   "id": "rq_admit:1:4",
+   "type": "READY",
+   "abl": [],
+   "d": {
+    "name": "relayq_admit",
+    "attached": true,
+    "tick_timer": true,
+    "authority": true
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 4,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5201607800",
+   "p": "rq_synth",
+   "pid": 21761,
+   "e": 1,
+   "s": 1,
+   "id": "rq_synth:1:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "normal_qualify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 1,
+    "count": 3,
+    "values": "1",
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 1,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5202335584",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 5,
+   "id": "rq_admit:1:5",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 1,
+    "value": 1,
+    "tal_ms": 3000,
+    "age_us": 61,
+    "result": "ACC_REQUALIFYING",
+    "armed": false,
+    "accepted_since_start": 1,
+    "k": 3,
+    "ckpt_gen": "1"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 5,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5202372416",
+   "p": "rq_synth",
+   "pid": 21761,
+   "e": 1,
+   "s": 2,
+   "id": "rq_synth:1:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "normal_qualify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 1,
+    "value": 1,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_REQUALIFYING",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 2,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5252987554",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 6,
+   "id": "rq_admit:1:6",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 2,
+    "value": 1,
+    "tal_ms": 3000,
+    "age_us": 43,
+    "result": "ACC_REQUALIFYING",
+    "armed": false,
+    "accepted_since_start": 2,
+    "k": 3,
+    "ckpt_gen": "2"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 6,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5253013611",
+   "p": "rq_synth",
+   "pid": 21761,
+   "e": 1,
+   "s": 3,
+   "id": "rq_synth:1:3",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "normal_qualify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 2,
+    "value": 1,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_REQUALIFYING",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 3,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303650326",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 7,
+   "id": "rq_admit:1:7",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 3,
+    "value": 1,
+    "tal_ms": 3000,
+    "age_us": 59,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 3,
+    "k": 3,
+    "ckpt_gen": "3"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 7,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303683593",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 8,
+   "id": "rq_admit:1:8",
+   "type": "ADMIT_ARMED",
+   "abl": [],
+   "d": {
+    "accepted_since_start": 3
+   },
+   "refs": [
+    "rq_admit:1:7"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 8,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303774659",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 5,
+   "id": "rq_gate:1:5",
+   "type": "TRANSITION",
+   "abl": [],
+   "d": {
+    "tid": "1",
+    "cmd": "0:4294967297:1",
+    "op": "TO_S1",
+    "from": "S0",
+    "to": "S1",
+    "lease": "4294967297",
+    "conn": "2",
+    "transitions": "1",
+    "basis_src": 7,
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 3,
+    "basis_tal_ms": 3000,
+    "basis_age_us": "383"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 5,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303815995",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 6,
+   "id": "rq_gate:1:6",
+   "type": "OUTCOME",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967297:1",
+    "outcome": "APPLIED",
+    "tid": "1",
+    "conn": "2"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 6,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303843910",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 9,
+   "id": "rq_admit:1:9",
+   "type": "COMMAND_RESULT",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967297:1",
+    "op": "TO_S1",
+    "lease": "4294967297",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 3,
+    "gate_outcome": "APPLIED",
+    "tid": "1"
+   },
+   "refs": [
+    "rq_admit:1:7"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 9,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303871246",
+   "p": "rq_synth",
+   "pid": 21761,
+   "e": 1,
+   "s": 4,
+   "id": "rq_synth:1:4",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "normal_qualify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 3,
+    "value": 1,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "APPLIED",
+    "tid": "1"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 4,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5303899213",
+   "p": "rq_synth",
+   "pid": 21761,
+   "e": 1,
+   "s": 5,
+   "id": "rq_synth:1:5",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "normal_qualify",
+    "sent": 3,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 5,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5503930342",
+   "p": "rq_synth",
+   "pid": 21768,
+   "e": 2,
+   "s": 1,
+   "id": "rq_synth:2:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "stale_expired",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 4,
+    "count": 1,
+    "values": "0",
+    "tal_ms": 1000,
+    "backdate_ms": 2000,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 6,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5504610238",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 10,
+   "id": "rq_admit:1:10",
+   "type": "EVENT_REJECTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 4,
+    "value": 0,
+    "tal_ms": 1000,
+    "age_us": 2000065,
+    "msg_bytes": 40,
+    "code": "REJ_EXPIRED",
+    "sender_principal": 0,
+    "wm_valid": true,
+    "wm_epoch": 1,
+    "wm_st": 1,
+    "wm_sq": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 10,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5504669135",
+   "p": "rq_synth",
+   "pid": 21768,
+   "e": 2,
+   "s": 2,
+   "id": "rq_synth:2:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "stale_expired",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 4,
+    "value": 0,
+    "tal_ms": 1000,
+    "backdate_ms": 2000,
+    "admit_result": "REJ_EXPIRED",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 7,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5504693513",
+   "p": "rq_synth",
+   "pid": 21768,
+   "e": 2,
+   "s": 3,
+   "id": "rq_synth:2:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "stale_expired",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 8,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5651516157",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 7,
+   "id": "rq_gate:1:7",
+   "type": "LEASE_RENEWED",
+   "abl": [],
+   "d": {
+    "lease": "4294967297",
+    "conn": "2",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 7,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5654722565",
+   "p": "rq_synth",
+   "pid": 21775,
+   "e": 3,
+   "s": 1,
+   "id": "rq_synth:3:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "future_dated",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 5,
+    "count": 1,
+    "values": "0",
+    "tal_ms": 1000,
+    "backdate_ms": -2000,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 9,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5655443969",
+   "p": "rq_admit",
+   "pid": 20737,
+   "e": 1,
+   "s": 11,
+   "id": "rq_admit:1:11",
+   "type": "EVENT_REJECTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 5,
+    "value": 0,
+    "tal_ms": 1000,
+    "age_us": -1999945,
+    "msg_bytes": 40,
+    "code": "REJ_FUTURE_TS",
+    "sender_principal": 0,
+    "wm_valid": true,
+    "wm_epoch": 1,
+    "wm_st": 1,
+    "wm_sq": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 11,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5655479262",
+   "p": "rq_synth",
+   "pid": 21775,
+   "e": 3,
+   "s": 2,
+   "id": "rq_synth:3:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "future_dated",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 5,
+    "value": 0,
+    "tal_ms": 1000,
+    "backdate_ms": -2000,
+    "admit_result": "REJ_FUTURE_TS",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 10,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5655533671",
+   "p": "rq_synth",
+   "pid": 21775,
+   "e": 3,
+   "s": 3,
+   "id": "rq_synth:3:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "future_dated",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 11,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "5905717572",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 8,
+   "id": "rq_gate:1:8",
+   "type": "LEASE_REVOKED_CLOSE",
+   "abl": [],
+   "d": {
+    "lease": "4294967297",
+    "conn": "2",
+    "principal": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 8,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6005757315",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 1,
+   "id": "rq_admit:2:1",
+   "type": "PROC_START",
+   "abl": [],
+   "d": {
+    "role": "admit",
+    "epoch": 2,
+    "src": 7,
+    "k": 3,
+    "lease_ms": 1500,
+    "test_hooks": false,
+    "model": "abstract synthetic events; not a protection device"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 12,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6005985513",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 2,
+   "id": "rq_admit:2:2",
+   "type": "ADMIT_RECOVERY",
+   "abl": [],
+   "d": {
+    "status": "RECOVER_OK",
+    "ckpt_gen": "3",
+    "wm_valid": true,
+    "wm_epoch": 1,
+    "wm_st": 1,
+    "wm_sq": 3,
+    "locked": false,
+    "armed": false,
+    "scope": "process-restart; /dev/shmem not durable across guest reboot"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 13,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6006220667",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 9,
+   "id": "rq_gate:1:9",
+   "type": "LEASE_GRANTED",
+   "abl": [],
+   "d": {
+    "lease": "4294967298",
+    "conn": "3",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 9,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6006240355",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 3,
+   "id": "rq_admit:2:3",
+   "type": "AUTHORITY_ACQUIRED",
+   "abl": [],
+   "d": {
+    "lease": "4294967298",
+    "term_ms": 1500,
+    "gate_epoch": 1,
+    "gate_state": "S1"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 14,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6006285104",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 4,
+   "id": "rq_admit:2:4",
+   "type": "READY",
+   "abl": [],
+   "d": {
+    "name": "relayq_admit",
+    "attached": true,
+    "tick_timer": true,
+    "authority": true
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 15,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6206315232",
+   "p": "rq_synth",
+   "pid": 21782,
+   "e": 4,
+   "s": 1,
+   "id": "rq_synth:4:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "replay_after_restart",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 2,
+    "count": 2,
+    "values": "1",
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 12,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6207004472",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 5,
+   "id": "rq_admit:2:5",
+   "type": "EVENT_REJECTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 2,
+    "value": 1,
+    "tal_ms": 3000,
+    "age_us": 83,
+    "msg_bytes": 40,
+    "code": "REJ_REPLAY",
+    "sender_principal": 0,
+    "wm_valid": true,
+    "wm_epoch": 1,
+    "wm_st": 1,
+    "wm_sq": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 16,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6207044810",
+   "p": "rq_synth",
+   "pid": 21782,
+   "e": 4,
+   "s": 2,
+   "id": "rq_synth:4:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "replay_after_restart",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 2,
+    "value": 1,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "REJ_REPLAY",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 13,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6257712084",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 6,
+   "id": "rq_admit:2:6",
+   "type": "EVENT_REJECTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 3,
+    "value": 1,
+    "tal_ms": 3000,
+    "age_us": 60,
+    "msg_bytes": 40,
+    "code": "REJ_REPLAY",
+    "sender_principal": 0,
+    "wm_valid": true,
+    "wm_epoch": 1,
+    "wm_st": 1,
+    "wm_sq": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 17,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6257757419",
+   "p": "rq_synth",
+   "pid": 21782,
+   "e": 4,
+   "s": 3,
+   "id": "rq_synth:4:3",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "replay_after_restart",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 3,
+    "value": 1,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "REJ_REPLAY",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 14,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6257803556",
+   "p": "rq_synth",
+   "pid": 21782,
+   "e": 4,
+   "s": 4,
+   "id": "rq_synth:4:4",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "replay_after_restart",
+    "sent": 2,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 15,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6407830641",
+   "p": "rq_synth",
+   "pid": 21789,
+   "e": 5,
+   "s": 1,
+   "id": "rq_synth:5:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "fresh_requalify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 6,
+    "count": 3,
+    "values": "0",
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 16,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6408497129",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 7,
+   "id": "rq_admit:2:7",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 6,
+    "value": 0,
+    "tal_ms": 3000,
+    "age_us": 84,
+    "result": "ACC_REQUALIFYING",
+    "armed": false,
+    "accepted_since_start": 1,
+    "k": 3,
+    "ckpt_gen": "4"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 18,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6408531450",
+   "p": "rq_synth",
+   "pid": 21789,
+   "e": 5,
+   "s": 2,
+   "id": "rq_synth:5:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "fresh_requalify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 6,
+    "value": 0,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_REQUALIFYING",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 17,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6459285132",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 8,
+   "id": "rq_admit:2:8",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 7,
+    "value": 0,
+    "tal_ms": 3000,
+    "age_us": 81,
+    "result": "ACC_REQUALIFYING",
+    "armed": false,
+    "accepted_since_start": 2,
+    "k": 3,
+    "ckpt_gen": "5"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 19,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6459306642",
+   "p": "rq_synth",
+   "pid": 21789,
+   "e": 5,
+   "s": 3,
+   "id": "rq_synth:5:3",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "fresh_requalify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 7,
+    "value": 0,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_REQUALIFYING",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 18,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510013434",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 9,
+   "id": "rq_admit:2:9",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 8,
+    "value": 0,
+    "tal_ms": 3000,
+    "age_us": 82,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 3,
+    "k": 3,
+    "ckpt_gen": "6"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 20,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510037984",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 10,
+   "id": "rq_admit:2:10",
+   "type": "ADMIT_ARMED",
+   "abl": [],
+   "d": {
+    "accepted_since_start": 3
+   },
+   "refs": [
+    "rq_admit:2:9"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 21,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510161200",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 10,
+   "id": "rq_gate:1:10",
+   "type": "TRANSITION",
+   "abl": [],
+   "d": {
+    "tid": "2",
+    "cmd": "0:4294967298:1",
+    "op": "TO_S0",
+    "from": "S1",
+    "to": "S0",
+    "lease": "4294967298",
+    "conn": "3",
+    "transitions": "2",
+    "basis_src": 7,
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 8,
+    "basis_tal_ms": 3000,
+    "basis_age_us": "427"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 10,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510216117",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 11,
+   "id": "rq_gate:1:11",
+   "type": "OUTCOME",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967298:1",
+    "outcome": "APPLIED",
+    "tid": "2",
+    "conn": "3"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 11,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510264589",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 11,
+   "id": "rq_admit:2:11",
+   "type": "COMMAND_RESULT",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967298:1",
+    "op": "TO_S0",
+    "lease": "4294967298",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 8,
+    "gate_outcome": "APPLIED",
+    "tid": "2"
+   },
+   "refs": [
+    "rq_admit:2:9"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 22,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510302752",
+   "p": "rq_synth",
+   "pid": 21789,
+   "e": 5,
+   "s": 4,
+   "id": "rq_synth:5:4",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "fresh_requalify",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 8,
+    "value": 0,
+    "tal_ms": 3000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "APPLIED",
+    "tid": "2"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 19,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6510335293",
+   "p": "rq_synth",
+   "pid": 21789,
+   "e": 5,
+   "s": 5,
+   "id": "rq_synth:5:5",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "fresh_requalify",
+    "sent": 3,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 20,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6606197559",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 12,
+   "id": "rq_gate:1:12",
+   "type": "LEASE_RENEWED",
+   "abl": [],
+   "d": {
+    "lease": "4294967298",
+    "conn": "3",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 12,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6710381069",
+   "p": "rq_synth",
+   "pid": 21796,
+   "e": 6,
+   "s": 1,
+   "id": "rq_synth:6:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "keepalive",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 9,
+    "count": 1,
+    "values": "0",
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 21,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6710974990",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 12,
+   "id": "rq_admit:2:12",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 9,
+    "value": 0,
+    "tal_ms": 8000,
+    "age_us": 42,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 4,
+    "k": 3,
+    "ckpt_gen": "7"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 23,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6711012147",
+   "p": "rq_synth",
+   "pid": 21796,
+   "e": 6,
+   "s": 2,
+   "id": "rq_synth:6:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "keepalive",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 9,
+    "value": 0,
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "NONE"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 22,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "6711050254",
+   "p": "rq_synth",
+   "pid": 21796,
+   "e": 6,
+   "s": 3,
+   "id": "rq_synth:6:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "keepalive",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 23,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "8106377455",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 13,
+   "id": "rq_gate:1:13",
+   "type": "LEASE_EXPIRED",
+   "abl": [],
+   "d": {
+    "lease": "4294967298",
+    "conn": "3",
+    "principal": 0,
+    "via": "pulse"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 13,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9061158817",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 14,
+   "id": "rq_gate:1:14",
+   "type": "LEASE_GRANTED",
+   "abl": [],
+   "d": {
+    "lease": "4294967299",
+    "conn": "1",
+    "principal": 0,
+    "term_ms": 6000
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 14,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9061437749",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 15,
+   "id": "rq_gate:1:15",
+   "type": "LEASE_REJECTED",
+   "abl": [],
+   "d": {
+    "lease": "4294967298",
+    "conn": "3",
+    "principal": 0,
+    "via": "renew",
+    "code": "REJ_LEASE_MISMATCH"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 15,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9061466552",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 13,
+   "id": "rq_admit:2:13",
+   "type": "AUTHORITY_LOST",
+   "abl": [],
+   "d": {
+    "lease": "4294967298",
+    "reason": "renew_rejected",
+    "code": "REJ_LEASE_MISMATCH"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 24,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9061564111",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 16,
+   "id": "rq_gate:1:16",
+   "type": "LEASE_REJECTED",
+   "abl": [],
+   "d": {
+    "lease": "0",
+    "conn": "3",
+    "principal": 0,
+    "via": "acquire",
+    "code": "REJ_HELD"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 16,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9061585215",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 14,
+   "id": "rq_admit:2:14",
+   "type": "AUTHORITY_REJECTED",
+   "abl": [],
+   "d": {
+    "code": "REJ_HELD"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 25,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9461643799",
+   "p": "rq_synth",
+   "pid": 21803,
+   "e": 7,
+   "s": 1,
+   "id": "rq_synth:7:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "while_authority_expired",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 10,
+    "count": 1,
+    "values": "1",
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 24,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9462250056",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 15,
+   "id": "rq_admit:2:15",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 10,
+    "value": 1,
+    "tal_ms": 8000,
+    "age_us": 68,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 5,
+    "k": 3,
+    "ckpt_gen": "8"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 26,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9462374411",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 17,
+   "id": "rq_gate:1:17",
+   "type": "LEASE_REJECTED",
+   "abl": [],
+   "d": {
+    "lease": "0",
+    "conn": "3",
+    "principal": 0,
+    "via": "acquire",
+    "code": "REJ_HELD"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 17,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9462426763",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 16,
+   "id": "rq_admit:2:16",
+   "type": "COMMAND_SUPPRESSED",
+   "abl": [],
+   "d": {
+    "reason": "no_authority"
+   },
+   "refs": [
+    "rq_admit:2:15"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 27,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9462459800",
+   "p": "rq_synth",
+   "pid": 21803,
+   "e": 7,
+   "s": 2,
+   "id": "rq_synth:7:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "while_authority_expired",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 10,
+    "value": 1,
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "REJ_NO_AUTHORITY"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 25,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9462490611",
+   "p": "rq_synth",
+   "pid": 21803,
+   "e": 7,
+   "s": 3,
+   "id": "rq_synth:7:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "while_authority_expired",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 26,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "9467607826",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 18,
+   "id": "rq_gate:1:18",
+   "type": "LEASE_RELEASED",
+   "abl": [],
+   "d": {
+    "lease": "4294967299",
+    "conn": "1",
+    "principal": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 18,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10061710362",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 19,
+   "id": "rq_gate:1:19",
+   "type": "LEASE_GRANTED",
+   "abl": [],
+   "d": {
+    "lease": "4294967300",
+    "conn": "3",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 19,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10061763832",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 17,
+   "id": "rq_admit:2:17",
+   "type": "AUTHORITY_ACQUIRED",
+   "abl": [],
+   "d": {
+    "lease": "4294967300",
+    "term_ms": 1500,
+    "gate_epoch": 1,
+    "gate_state": "S0"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 28,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10267657271",
+   "p": "rq_synth",
+   "pid": 21810,
+   "e": 8,
+   "s": 1,
+   "id": "rq_synth:8:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "after_reacquire",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 11,
+    "count": 1,
+    "values": "1",
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 27,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10268289537",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 18,
+   "id": "rq_admit:2:18",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 11,
+    "value": 1,
+    "tal_ms": 8000,
+    "age_us": 67,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 6,
+    "k": 3,
+    "ckpt_gen": "9"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 29,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10268412331",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 20,
+   "id": "rq_gate:1:20",
+   "type": "TRANSITION",
+   "abl": [],
+   "d": {
+    "tid": "3",
+    "cmd": "0:4294967300:1",
+    "op": "TO_S1",
+    "from": "S0",
+    "to": "S1",
+    "lease": "4294967300",
+    "conn": "3",
+    "transitions": "3",
+    "basis_src": 7,
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 11,
+    "basis_tal_ms": 8000,
+    "basis_age_us": "476"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 20,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10268454791",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 21,
+   "id": "rq_gate:1:21",
+   "type": "OUTCOME",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967300:1",
+    "outcome": "APPLIED",
+    "tid": "3",
+    "conn": "3"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 21,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10268479970",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 19,
+   "id": "rq_admit:2:19",
+   "type": "COMMAND_RESULT",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967300:1",
+    "op": "TO_S1",
+    "lease": "4294967300",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 11,
+    "gate_outcome": "APPLIED",
+    "tid": "3"
+   },
+   "refs": [
+    "rq_admit:2:18"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 30,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10268501425",
+   "p": "rq_synth",
+   "pid": 21810,
+   "e": 8,
+   "s": 2,
+   "id": "rq_synth:8:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "after_reacquire",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 11,
+    "value": 1,
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "APPLIED",
+    "tid": "3"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 28,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10268533517",
+   "p": "rq_synth",
+   "pid": 21810,
+   "e": 8,
+   "s": 3,
+   "id": "rq_synth:8:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "after_reacquire",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 29,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10468623954",
+   "p": "rq_gate",
+   "pid": 20481,
+   "e": 1,
+   "s": 22,
+   "id": "rq_gate:1:22",
+   "type": "TEST_HOOK_ARMED",
+   "abl": [],
+   "d": {
+    "hook": "crash_after_commit"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 22,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10488682623",
+   "p": "rq_synth",
+   "pid": 21817,
+   "e": 9,
+   "s": 1,
+   "id": "rq_synth:9:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "gate_crash_after_commit",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 12,
+    "count": 1,
+    "values": "0",
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 30,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10489316162",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 20,
+   "id": "rq_admit:2:20",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 12,
+    "value": 0,
+    "tal_ms": 8000,
+    "age_us": 54,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 7,
+    "k": 3,
+    "ckpt_gen": "10"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 31,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10489423032",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 21,
+   "id": "rq_admit:2:21",
+   "type": "COMMAND_RESULT",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967300:2",
+    "op": "TO_S0",
+    "lease": "4294967300",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 12,
+    "gate_outcome": "UNKNOWN",
+    "errno": 3
+   },
+   "refs": [
+    "rq_admit:2:20"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 32,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10489462104",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 22,
+   "id": "rq_admit:2:22",
+   "type": "AUTHORITY_LOST",
+   "abl": [],
+   "d": {
+    "lease": "4294967300",
+    "reason": "gate_unreachable",
+    "errno": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 33,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10489508955",
+   "p": "rq_synth",
+   "pid": 21817,
+   "e": 9,
+   "s": 2,
+   "id": "rq_synth:9:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "gate_crash_after_commit",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 12,
+    "value": 0,
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "UNKNOWN"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 31,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10489540311",
+   "p": "rq_synth",
+   "pid": 21817,
+   "e": 9,
+   "s": 3,
+   "id": "rq_synth:9:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "gate_crash_after_commit",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 32,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10549598497",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 1,
+   "id": "rq_gate:2:1",
+   "type": "PROC_START",
+   "abl": [],
+   "d": {
+    "role": "gate",
+    "epoch": 2,
+    "test_hooks": true,
+    "allow_uids": "0",
+    "model": "abstract S0/S1 state machine; not a protection device"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 23,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10549966611",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 2,
+   "id": "rq_gate:2:2",
+   "type": "RECOVERY",
+   "abl": [],
+   "d": {
+    "status": "RECOVER_OK",
+    "records": "4",
+    "discarded_bytes": "0",
+    "max_wal_epoch": 1,
+    "why": "",
+    "state": "S0",
+    "transitions": "4",
+    "locked": false,
+    "scope": "process-restart; /dev/shmem not durable across guest reboot"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 24,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10549993968",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 3,
+   "id": "rq_gate:2:3",
+   "type": "TRANSITION_RECOVERED",
+   "abl": [],
+   "d": {
+    "tid": "4",
+    "cmd": "0:4294967300:2",
+    "op": "TO_S0",
+    "from": "S1",
+    "to": "S0",
+    "transitions": "4",
+    "prov": {
+     "source": "wal",
+     "wal_seq": "4",
+     "crc": "0xd310e789",
+     "epoch": 1
+    }
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 25,
+    "mirrored": true,
+    "origin": "recovered"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "10550361924",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 4,
+   "id": "rq_gate:2:4",
+   "type": "READY",
+   "abl": [],
+   "d": {
+    "path": "/dev/relayq/gate",
+    "attached": true,
+    "expiry_timer": true,
+    "locked": false,
+    "state": "S0",
+    "epoch": 2
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 26,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11061689235",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 5,
+   "id": "rq_gate:2:5",
+   "type": "LEASE_GRANTED",
+   "abl": [],
+   "d": {
+    "lease": "8589934593",
+    "conn": "2",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 27,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11061735892",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 23,
+   "id": "rq_admit:2:23",
+   "type": "AUTHORITY_ACQUIRED",
+   "abl": [],
+   "d": {
+    "lease": "8589934593",
+    "term_ms": 1500,
+    "gate_epoch": 2,
+    "gate_state": "S0"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 34,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11061848715",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 6,
+   "id": "rq_gate:2:6",
+   "type": "OUTCOME",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967300:2",
+    "outcome": "DUPLICATE",
+    "tid": "4",
+    "orig": "APPLIED",
+    "conn": "2"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 28,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11061868489",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 24,
+   "id": "rq_admit:2:24",
+   "type": "COMMAND_RETRY",
+   "abl": [],
+   "d": {
+    "cmd": "0:4294967300:2",
+    "op": "TO_S0",
+    "lease": "4294967300",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 12,
+    "gate_outcome": "DUPLICATE",
+    "tid": "4"
+   },
+   "refs": [
+    "rq_admit:2:20"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 35,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11555446534",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 7,
+   "id": "rq_gate:2:7",
+   "type": "TEST_HOOK_ARMED",
+   "abl": [],
+   "d": {
+    "hook": "crash_after_journal_file"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 29,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11575476748",
+   "p": "rq_synth",
+   "pid": 21824,
+   "e": 10,
+   "s": 1,
+   "id": "rq_synth:10:1",
+   "type": "SYNTH_START",
+   "abl": [],
+   "d": {
+    "script": "gate_crash_after_journal_file",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "first_sq": 13,
+    "count": 1,
+    "values": "1",
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "model": "scripted synthetic events only; no physical meaning"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 33,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11576140764",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 25,
+   "id": "rq_admit:2:25",
+   "type": "EVENT_ADMITTED",
+   "abl": [],
+   "d": {
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 13,
+    "value": 1,
+    "tal_ms": 8000,
+    "age_us": 51,
+    "result": "ACC_OK",
+    "armed": true,
+    "accepted_since_start": 8,
+    "k": 3,
+    "ckpt_gen": "11"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 36,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11576282515",
+   "p": "rq_gate",
+   "pid": 24577,
+   "e": 2,
+   "s": 8,
+   "id": "rq_gate:2:8",
+   "type": "TRANSITION",
+   "abl": [],
+   "d": {
+    "tid": "5",
+    "cmd": "0:8589934593:1",
+    "op": "TO_S1",
+    "from": "S0",
+    "to": "S1",
+    "lease": "8589934593",
+    "conn": "2",
+    "transitions": "5",
+    "basis_src": 7,
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 13,
+    "basis_tal_ms": 8000,
+    "basis_age_us": "493"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 30,
+    "mirrored": false,
+    "origin": "dump_only"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11576316402",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 26,
+   "id": "rq_admit:2:26",
+   "type": "COMMAND_RESULT",
+   "abl": [],
+   "d": {
+    "cmd": "0:8589934593:1",
+    "op": "TO_S1",
+    "lease": "8589934593",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 13,
+    "gate_outcome": "UNKNOWN",
+    "errno": 3
+   },
+   "refs": [
+    "rq_admit:2:25"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 37,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11576373398",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 27,
+   "id": "rq_admit:2:27",
+   "type": "AUTHORITY_LOST",
+   "abl": [],
+   "d": {
+    "lease": "8589934593",
+    "reason": "gate_unreachable",
+    "errno": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 38,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11576406971",
+   "p": "rq_synth",
+   "pid": 21824,
+   "e": 10,
+   "s": 2,
+   "id": "rq_synth:10:2",
+   "type": "EVENT_SENT",
+   "abl": [],
+   "d": {
+    "script": "gate_crash_after_journal_file",
+    "src": 7,
+    "src_epoch": 1,
+    "st": 1,
+    "sq": 13,
+    "value": 1,
+    "tal_ms": 8000,
+    "backdate_ms": 0,
+    "admit_result": "ACC_OK",
+    "gate_result": "UNKNOWN"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 34,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11576465482",
+   "p": "rq_synth",
+   "pid": 21824,
+   "e": 10,
+   "s": 3,
+   "id": "rq_synth:10:3",
+   "type": "SYNTH_END",
+   "abl": [],
+   "d": {
+    "script": "gate_crash_after_journal_file",
+    "sent": 1,
+    "send_failed": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_synth.jsonl",
+    "line": 35,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11636508319",
+   "p": "rq_gate",
+   "pid": 28673,
+   "e": 3,
+   "s": 1,
+   "id": "rq_gate:3:1",
+   "type": "PROC_START",
+   "abl": [],
+   "d": {
+    "role": "gate",
+    "epoch": 3,
+    "test_hooks": true,
+    "allow_uids": "0",
+    "model": "abstract S0/S1 state machine; not a protection device"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 31,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11636894967",
+   "p": "rq_gate",
+   "pid": 28673,
+   "e": 3,
+   "s": 2,
+   "id": "rq_gate:3:2",
+   "type": "RECOVERY",
+   "abl": [],
+   "d": {
+    "status": "RECOVER_OK",
+    "records": "5",
+    "discarded_bytes": "0",
+    "max_wal_epoch": 2,
+    "why": "",
+    "state": "S1",
+    "transitions": "5",
+    "locked": false,
+    "scope": "process-restart; /dev/shmem not durable across guest reboot"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 32,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "11637421726",
+   "p": "rq_gate",
+   "pid": 28673,
+   "e": 3,
+   "s": 3,
+   "id": "rq_gate:3:3",
+   "type": "READY",
+   "abl": [],
+   "d": {
+    "path": "/dev/relayq/gate",
+    "attached": true,
+    "expiry_timer": true,
+    "locked": false,
+    "state": "S1",
+    "epoch": 3
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 33,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "12161688583",
+   "p": "rq_gate",
+   "pid": 28673,
+   "e": 3,
+   "s": 4,
+   "id": "rq_gate:3:4",
+   "type": "LEASE_GRANTED",
+   "abl": [],
+   "d": {
+    "lease": "12884901889",
+    "conn": "2",
+    "principal": 0,
+    "term_ms": 1500
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 34,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "12161718329",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 28,
+   "id": "rq_admit:2:28",
+   "type": "AUTHORITY_ACQUIRED",
+   "abl": [],
+   "d": {
+    "lease": "12884901889",
+    "term_ms": 1500,
+    "gate_epoch": 3,
+    "gate_state": "S1"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 39,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "12161858635",
+   "p": "rq_gate",
+   "pid": 28673,
+   "e": 3,
+   "s": 5,
+   "id": "rq_gate:3:5",
+   "type": "OUTCOME",
+   "abl": [],
+   "d": {
+    "cmd": "0:8589934593:1",
+    "outcome": "DUPLICATE",
+    "tid": "5",
+    "orig": "APPLIED",
+    "conn": "2"
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 35,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "12161909453",
+   "p": "rq_admit",
+   "pid": 24833,
+   "e": 2,
+   "s": 29,
+   "id": "rq_admit:2:29",
+   "type": "COMMAND_RETRY",
+   "abl": [],
+   "d": {
+    "cmd": "0:8589934593:1",
+    "op": "TO_S1",
+    "lease": "8589934593",
+    "basis_epoch": 1,
+    "basis_st": 1,
+    "basis_sq": 13,
+    "gate_outcome": "DUPLICATE",
+    "tid": "5"
+   },
+   "refs": [
+    "rq_admit:2:25"
+   ],
+   "src": {
+    "file": "rq_admit.jsonl",
+    "line": 40,
+    "mirrored": true,
+    "origin": "live"
+   }
+  },
+  {
+   "v": 1,
+   "run": "synthetic-v3-demo",
+   "t": "12742593650",
+   "p": "rq_gate",
+   "pid": 28673,
+   "e": 3,
+   "s": 6,
+   "id": "rq_gate:3:6",
+   "type": "LEASE_REVOKED_CLOSE",
+   "abl": [],
+   "d": {
+    "lease": "12884901889",
+    "conn": "2",
+    "principal": 0
+   },
+   "refs": [],
+   "src": {
+    "file": "rq_gate.jsonl",
+    "line": 36,
+    "mirrored": true,
+    "origin": "live"
+   }
+  }
+ ]
+}

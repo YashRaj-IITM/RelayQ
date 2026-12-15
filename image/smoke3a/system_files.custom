@@ -1,0 +1,2 @@
+# RelayQ Phase 3A smoke image: one generic test binary, nothing else.
+[perms=555] bin/rq_smoke=/home/qnxdev/relayq-build/target/rq_smoke

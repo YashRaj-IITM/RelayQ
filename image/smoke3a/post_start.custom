@@ -1,0 +1,11 @@
+# RelayQ Phase 3A smoke runner (generic OS mechanisms only; no domain logic).
+echo "RQ_SMOKE_BEGIN"
+uname -a
+id
+echo "RQ_INFO shmem probe (generic filesystem semantics, informational):"
+echo a > /dev/shmem/rqprobe && echo b >> /dev/shmem/rqprobe && echo "RQ_INFO shmem_append_lines=$(wc -l < /dev/shmem/rqprobe)"
+mv /dev/shmem/rqprobe /dev/shmem/rqprobe2 2>&1 && echo "RQ_INFO shmem_rename=ok" || echo "RQ_INFO shmem_rename=failed"
+mkdir /dev/shmem/rqdir 2>&1 && echo "RQ_INFO shmem_mkdir=ok" || echo "RQ_INFO shmem_mkdir=failed"
+rm -f /dev/shmem/rqprobe /dev/shmem/rqprobe2
+/system/bin/rq_smoke all
+echo "RQ_SMOKE_DONE rc=$?"

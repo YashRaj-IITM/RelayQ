@@ -1,0 +1,17 @@
+# RelayQ runner: abstract S0/S1 state machine exercises only (no domain logic).
+echo "RQ_SMOKE_BEGIN"
+uname -a
+id
+/system/bin/rq_smoke all
+echo "RQ_SMOKE_DONE rc=$?"
+echo "RQ_GATE_BEGIN"
+/system/bin/rq_ctl all
+echo "RQ_GATE_DONE rc=$?"
+echo "RQ_APP_BEGIN"
+/system/bin/rq_ctl app
+echo "RQ_APP_DONE rc=$?"
+echo "RQ_EDGE_BEGIN"
+/system/bin/rq_ctl edge
+echo "RQ_EDGE_DONE rc=$?"
+pidin -F "%a %b %N %U" 2>/dev/null | grep -i "rq_" ; echo "RQ_PIDIN_END"
+echo "RQ_ALL_DONE"

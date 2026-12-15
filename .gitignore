@@ -1,0 +1,40 @@
+# RelayQ — never publish generated images, SDK material, binaries or private logs.
+build/
+*.bin
+disk-qemu*
+*.vmdk
+*.o
+*.elf
+*.sym
+/logs/
+evidence/**/captures/
+backups/
+tests/verifier/fixtures/
+__pycache__/
+*.pyc
+.DS_Store
+# QNX SDK / licence material must never enter the repository
+qnx800/
+.qnx/
+*.lic
+# Private research assets (AI-generated images, art direction, review batches): never versioned
+docs/visual_research/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.pdf
+*.mp4
+*.mov
+# Raw consoles and run outputs anywhere
+*.log
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+*credentials*

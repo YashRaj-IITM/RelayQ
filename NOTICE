@@ -1,0 +1,26 @@
+RelayQ — scope of the licence
+
+The MIT License in LICENSE applies only to the files in this repository that
+were written for RelayQ (source, headers, scripts, tests, image snippets,
+documentation, the browser explorer, the synthetic demonstration dataset and
+the RelayQ favicon/brand-mark files). It grants no rights in anything else.
+
+Not included and not licensed by this repository:
+
+- QNX Software Development Platform 8.0 (compiler, headers, libraries,
+  mkqnximage, kernel and image components) and any QNX binaries or images.
+  RelayQ source refers to QNX headers by #include only. Building or running
+  RelayQ on QNX requires your own QNX licence and is subject to its terms.
+- QEMU, Docker, Python, compilers and web browsers used to build, test or view
+  RelayQ. They are separate tools under their own licences and are not
+  redistributed here.
+- Fonts named in the explorer's stylesheet (for example Inter, IBM Plex Mono).
+  No font files are distributed; the browser uses locally installed fonts or
+  system fallbacks.
+
+"QNX" is a trademark of its respective owner; its use here is descriptive only
+and implies no endorsement. The MIT License does not grant trademark rights in
+the RelayQ name or brand mark.
+
+RelayQ is a research demonstrator: an abstract software state machine with no
+physical interfaces. It is not a protection, safety or control device.
